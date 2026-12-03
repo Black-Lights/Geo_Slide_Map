@@ -2,7 +2,7 @@ import 'ol/ol.css';
 import 'ol-layerswitcher/dist/ol-layerswitcher.css';
 import { Map, View, Overlay } from 'ol';
 import { Tile, Image, Group, Vector } from 'ol/layer';
-import { OSM, ImageWMS, BingMaps, StadiaMaps } from 'ol/source';
+import { OSM, ImageWMS, StadiaMaps } from 'ol/source';
 import { fromLonLat } from 'ol/proj';
 import { ScaleLine, FullScreen, MousePosition, ZoomSlider } from 'ol/control';
 import LayerSwitcher from 'ol-layerswitcher';
@@ -220,28 +220,6 @@ var layerSwitcher = new LayerSwitcher({
     target: document.getElementById('layer-switcher')
 });
 map.addControl(layerSwitcher);
-
-// OPTIONAL: Add the Bing Maps layers
-var BING_MAPS_KEY = "AqbDxABFot3cmpxfshRqLmg8UTuPv_bg69Ej3d5AkGmjaJy_w5eFSSbOzoHeN2_H";
-var bingRoads = new Tile({
-    title: 'Bing Maps—Roads',
-    type: 'base',
-    visible: false,
-    source: new BingMaps({
-        key: BING_MAPS_KEY,
-        imagerySet: 'Road'
-    })
-});
-var bingAerial = new Tile({
-    title: 'Bing Maps—Aerial',
-    type: 'base',
-    visible: false,
-    source: new BingMaps({
-        key: BING_MAPS_KEY,
-        imagerySet: 'Aerial'
-    })
-});
-basemapLayers.getLayers().extend([bingRoads, bingAerial]);
 
 // Add the Stadia Maps layers
 var stadiaWatercolor = new Tile({
